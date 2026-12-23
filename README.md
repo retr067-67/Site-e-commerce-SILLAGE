@@ -17,11 +17,3 @@
 * **Back-end :** Node.js & Express
 * **Paiement :** Stripe (mode test)
 * **Design & typographies :** Polices hébergées en local pour de meilleures performances
-
-## Lancer le projet en local
-
-Prérequis : **Node.js 24.15+**
-
-```bash
-npm install
-npm start
