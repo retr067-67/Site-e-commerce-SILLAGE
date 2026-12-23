@@ -1,0 +1,36 @@
+<div class="bar" [class.hide]="solid()">
+  <p><span>Livraison offerte dès 60 €</span><i class="sep" aria-hidden="true"></i><span class="second">Un échantillon offert avec chaque commande</span></p>
+</div>
+
+<header [class.solid]="solid()" [class.light]="onLight()">
+  <a class="logo" routerLink="/" aria-label="Sillage, retour à l'accueil">Sillage</a>
+
+  <nav aria-label="Navigation principale">
+    <a routerLink="/" fragment="collection">Parfums</a>
+    @if (showReviews) {
+      <a routerLink="/" fragment="avis">Avis</a>
+    }
+    <a routerLink="/" fragment="univers">L'univers</a>
+  </nav>
+
+  <div class="tools">
+    <a class="icon" routerLink="/favoris" [attr.aria-label]="'Mes favoris, ' + favorites.count()">
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z" />
+      </svg>
+      @if (favorites.count() > 0) {
+        <span class="badge">{{ favorites.count() }}</span>
+      }
+    </a>
+
+    <button class="icon" type="button" (click)="cart.open()" [attr.aria-label]="'Ouvrir le panier, ' + cart.count() + ' article(s)'">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 8h14l-1 12H6L5 8Z" />
+        <path d="M9 8V6a3 3 0 0 1 6 0v2" />
+      </svg>
+      @if (cart.count() > 0) {
+        <span class="badge">{{ cart.count() }}</span>
+      }
+    </button>
+  </div>
+</header>

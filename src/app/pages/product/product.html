@@ -1,0 +1,153 @@
+@if (perfume(); as p) {
+  <section class="pdp" data-header="dark" appParallax [style]="vars()">
+    <div class="sky"></div>
+    <div class="rays"></div>
+    <app-atmosphere [perfume]="p" layer="back" />
+    <div class="word" aria-hidden="true">{{ p.theme.word }}</div>
+
+    <div class="visual">
+      <div class="depth">
+        <div class="float">
+          <app-bottle [perfume]="p" />
+          <app-bottle class="reflection" [perfume]="p" aria-hidden="true" />
+        </div>
+        <div class="floor"></div>
+      </div>
+    </div>
+
+    <app-atmosphere [perfume]="p" layer="front" />
+    <div class="scrim"></div>
+    <div class="grain"></div>
+
+    <div class="info">
+      <p class="family">
+        {{ p.family }}
+        @if (p.badge; as b) {
+          <span class="pill">{{ b }}</span>
+        }
+      </p>
+      <div class="titlerow">
+        <h1>{{ p.name }}</h1>
+        <button
+          type="button"
+          class="heart"
+          [class.on]="favorites.has(p.slug)"
+          (click)="favorites.toggle(p.slug)"
+          [attr.aria-pressed]="favorites.has(p.slug)"
+          [attr.aria-label]="favorites.has(p.slug) ? 'Retirer des favoris' : 'Ajouter aux favoris'"
+        >
+          <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z" />
+          </svg>
+        </button>
+      </div>
+      <p class="line">{{ p.line }}</p>
+@if (showReviews) {
+      <a class="rate" href="#avis-produit"><app-stars [value]="p.rating" [label]="(p.rating | nb) + ' sur 5, ' + (p.reviewCount | nb) + ' avis'" /></a>
+}
+      <p class="desc">{{ p.description }}</p>
+
+      <fieldset class="sizes">
+        <legend>Contenance</legend>
+        @for (s of p.sizes; track s.ml) {
+          <label [class.on]="size()?.ml === s.ml">
+            <input type="radio" name="size" [value]="s.ml" [checked]="size()?.ml === s.ml" (change)="selectedMl.set(s.ml)" />
+            <span>{{ s.ml }} ml</span>
+            <small>{{ s.price | eur }}</small>
+          </label>
+        }
+      </fieldset>
+
+      <div class="buy" #buyBox>
+        <div class="qty">
+          <button type="button" (click)="qty.set(qty() > 1 ? qty() - 1 : 1)" aria-label="Diminuer la quantité">−</button>
+          <span aria-live="polite">{{ qty() }}</span>
+          <button type="button" (click)="qty.set(qty() + 1)" aria-label="Augmenter la quantité">+</button>
+        </div>
+        <button type="button" class="cta" (click)="add()">
+          {{ justAdded() ? 'Ajouté au panier' : 'Ajouter au panier' }}
+          @if (size(); as s) {
+            <span class="price">{{ s.price * qty() | eur }}</span>
+          }
+        </button>
+      </div>
+
+      <ul class="assure">
+        <li>Livraison offerte dès 60 €</li>
+        <li>Échantillon offert</li>
+        <li>Retour sous 30 jours</li>
+      </ul>
+      <app-pay-badges class="paybox" />
+    </div>
+  </section>
+
+  <div class="sticky" [class.show]="stickyVisible() && !nearFooter()" [attr.aria-hidden]="!(stickyVisible() && !nearFooter())" [attr.inert]="stickyVisible() && !nearFooter() ? null : ''">
+    <div class="s-info">
+      <strong>{{ p.name }}</strong>
+      <span>{{ size()?.ml }} ml</span>
+    </div>
+    <button type="button" class="cta" (click)="add()">
+      {{ justAdded() ? 'Ajouté au panier' : 'Ajouter au panier' }}
+      @if (size(); as s) {
+        <span class="price">{{ s.price * qty() | eur }}</span>
+      }
+    </button>
+  </div>
+
+  <section class="pyramid" data-header="light">
+    <h2>La construction du parfum</h2>
+    <div class="cols">
+      <div>
+        <h3>Notes de tête</h3>
+        <p class="when">Les premières minutes</p>
+        <ul>@for (n of p.notes.top; track n) { <li>{{ n }}</li> }</ul>
+      </div>
+      <div>
+        <h3>Notes de cœur</h3>
+        <p class="when">Après un quart d'heure</p>
+        <ul>@for (n of p.notes.heart; track n) { <li>{{ n }}</li> }</ul>
+      </div>
+      <div>
+        <h3>Notes de fond</h3>
+        <p class="when">Le reste de la journée</p>
+        <ul>@for (n of p.notes.base; track n) { <li>{{ n }}</li> }</ul>
+      </div>
+    </div>
+  </section>
+
+  @if (showReviews) {
+  <section id="avis-produit" class="avis" data-header="light">
+    <div class="a-head">
+      <h2>Ce qu'en disent nos clients</h2>
+      <app-stars [value]="p.rating" [label]="(p.rating | nb) + ' sur 5, ' + (p.reviewCount | nb) + ' avis'" />
+    </div>
+    <ul class="a-list">
+      @for (r of p.reviews; track r.author) {
+        <li>
+          <app-stars [value]="r.stars" />
+          <blockquote>{{ r.text }}</blockquote>
+          <p class="who">{{ r.author }}, {{ r.when }}</p>
+        </li>
+      }
+    </ul>
+  </section>
+  }
+
+  <section class="more" data-header="light">
+    <h2>Autres univers</h2>
+    <div class="row">
+      @for (o of others(); track o.slug) {
+        <a class="tile" [routerLink]="['/parfum', o.slug]" [style]="themeVars(o)">
+          <span class="orb"></span>
+          <span class="t-name">{{ o.name }}</span>
+          <span class="t-family">{{ o.family }}</span>
+        </a>
+      }
+    </div>
+  </section>
+} @else {
+  <section class="missing">
+    <h1>Ce parfum n'existe pas.</h1>
+    <a routerLink="/" fragment="collection">Retour à la collection</a>
+  </section>
+}

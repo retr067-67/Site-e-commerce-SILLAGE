@@ -1,0 +1,66 @@
+<app-hero />
+
+<div class="marquee" data-header="dark" aria-hidden="true">
+  <div class="track">
+    @for (n of [0, 1]; track n) {
+      <ul>
+        @for (w of words; track $index) {
+          <li>{{ w }}</li>
+        }
+      </ul>
+    }
+  </div>
+</div>
+
+<section id="collection" class="collection" data-header="light">
+  <div class="intro">
+    <h2>La collection</h2>
+    <p>Cinq parfums, chacun construit comme un petit monde : une matière, une lumière, une façon de rester sur la peau.</p>
+  </div>
+
+  <div class="grid">
+    @for (p of perfumes; track p.slug; let i = $index) {
+      <app-perfume-card [perfume]="p" [feature]="i === 0" />
+    }
+  </div>
+</section>
+
+@if (showReviews) {
+<section id="avis" class="reviews" data-header="light">
+  <div class="score">
+    <p class="big">{{ +average | nb }}<small>/5</small></p>
+    <app-stars [value]="+average" [label]="(totalReviews | nb) + ' avis clients'" />
+    <p class="sub">Une note moyenne sur l'ensemble de la collection.</p>
+  </div>
+
+  <ul class="quotes">
+    @for (q of quotes; track q.perfume) {
+      <li>
+        <app-stars [value]="q.review.stars" />
+        <blockquote>{{ q.review.text }}</blockquote>
+        <p class="who">{{ q.review.author }}, à propos de {{ q.perfume }}</p>
+      </li>
+    }
+  </ul>
+</section>
+}
+
+<section id="univers" class="univers" data-header="dark">
+  <div class="statement">
+    <h2>Un flacon se choisit comme on choisit une pièce : à l'ambiance.</h2>
+  </div>
+  <ul class="promises">
+    <li>
+      <h3>Échantillon offert</h3>
+      <p>Un échantillon d'un autre parfum de la collection glissé dans chaque commande.</p>
+    </li>
+    <li>
+      <h3>Livraison offerte dès 60 €</h3>
+      <p>Expédition soignée, dans un coffret qui protège le flacon.</p>
+    </li>
+    <li>
+      <h3>30 jours pour changer d'avis</h3>
+      <p>Un parfum non ouvert peut être renvoyé dans le mois qui suit la livraison.</p>
+    </li>
+  </ul>
+</section>

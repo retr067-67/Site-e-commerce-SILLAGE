@@ -1,0 +1,76 @@
+{
+  "shipping": {
+    "freeFrom": 60,
+    "fee": 4.9,
+    "countries": [
+      "FR"
+    ]
+  },
+  "products": {
+    "mayara-mystical": {
+      "name": "Mayara",
+      "sizes": [
+        {
+          "ml": 50,
+          "price": 39
+        },
+        {
+          "ml": 100,
+          "price": 59
+        }
+      ]
+    },
+    "sous-bois": {
+      "name": "Sous-bois",
+      "sizes": [
+        {
+          "ml": 50,
+          "price": 49
+        },
+        {
+          "ml": 100,
+          "price": 79
+        }
+      ]
+    },
+    "orchidee-noire": {
+      "name": "Orchidée noire",
+      "sizes": [
+        {
+          "ml": 50,
+          "price": 55
+        },
+        {
+          "ml": 100,
+          "price": 89
+        }
+      ]
+    },
+    "griotte": {
+      "name": "Griotte",
+      "sizes": [
+        {
+          "ml": 50,
+          "price": 49
+        },
+        {
+          "ml": 100,
+          "price": 79
+        }
+      ]
+    },
+    "ambre-fume": {
+      "name": "Ambre fumé",
+      "sizes": [
+        {
+          "ml": 50,
+          "price": 59
+        },
+        {
+          "ml": 100,
+          "price": 95
+        }
+      ]
+    }
+  }
+}

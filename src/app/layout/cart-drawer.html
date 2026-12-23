@@ -1,0 +1,88 @@
+<div class="scrim" [class.open]="cart.isOpen()" (click)="close()"></div>
+
+<aside class="panel" [class.open]="cart.isOpen()" role="dialog" aria-modal="true" aria-label="Panier" [attr.aria-hidden]="!cart.isOpen()" [attr.inert]="cart.isOpen() ? null : ''">
+  <div class="top">
+    <h2>Votre panier</h2>
+    <button type="button" class="x" (click)="close()" aria-label="Fermer le panier">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+    </button>
+  </div>
+
+  @if (cart.lines().length === 0) {
+    <div class="empty">
+      <p>Votre panier est vide.</p>
+      <a routerLink="/" fragment="collection" (click)="close()">Découvrir la collection</a>
+    </div>
+  } @else {
+    <div class="ship">
+      @if (remaining() > 0) {
+        <p>Plus que <strong>{{ remaining() | eur }}</strong> pour la livraison offerte</p>
+      } @else {
+        <p><strong>Livraison offerte</strong>, elle est pour vous.</p>
+      }
+      <div class="track" role="progressbar" aria-label="Progression vers la livraison offerte" [attr.aria-valuenow]="progress()" aria-valuemin="0" aria-valuemax="100">
+        <span [style.width.%]="progress()"></span>
+      </div>
+    </div>
+
+    <ul class="lines">
+      @for (l of cart.lines(); track l.perfume.slug + l.ml) {
+        <li [style]="themeVars(l.perfume)">
+          <a class="thumb" [routerLink]="['/parfum', l.perfume.slug]" (click)="close()">
+            <app-bottle [perfume]="l.perfume" />
+          </a>
+          <div class="info">
+            <h3>{{ l.perfume.name }}</h3>
+            <p class="soft">{{ l.perfume.line }}, {{ l.ml }} ml</p>
+            <div class="qty">
+              <button type="button" (click)="cart.setQty(l.perfume.slug, l.ml, l.qty - 1)" aria-label="Retirer un exemplaire">−</button>
+              <span>{{ l.qty }}</span>
+              <button type="button" (click)="cart.setQty(l.perfume.slug, l.ml, l.qty + 1)" aria-label="Ajouter un exemplaire">+</button>
+            </div>
+          </div>
+          <div class="side">
+            <span>{{ l.total | eur }}</span>
+            <button type="button" class="link" (click)="cart.remove(l.perfume.slug, l.ml)">Retirer</button>
+          </div>
+        </li>
+      }
+    </ul>
+
+    @if (suggestions().length > 0) {
+      <div class="upsell">
+        <h4>Complétez votre sélection</h4>
+        <ul>
+          @for (p of suggestions(); track p.slug) {
+            <li [style]="themeVars(p)">
+              <span class="dot"></span>
+              <div>
+                <strong>{{ p.name }}</strong>
+                <small>{{ p.family }}</small>
+              </div>
+              <button type="button" (click)="cart.add(p.slug, p.sizes[0].ml, 1, false)">Ajouter, {{ p.sizes[0].price | eur }}</button>
+            </li>
+          }
+        </ul>
+      </div>
+    }
+
+    <div class="foot">
+      <div class="row"><span>Sous-total</span><span>{{ cart.total() | eur }}</span></div>
+      <div class="row"><span>Livraison en France</span><span>{{ shipping() === 0 ? 'Offerte' : (shipping() | eur) }}</span></div>
+      <div class="row total"><span>Total</span><strong>{{ grand() | eur }}</strong></div>
+
+      <label class="cgv">
+        <input type="checkbox" [checked]="accepted()" (change)="onCgv($event)" />
+        <span>J'ai lu et j'accepte les <a routerLink="/cgv" (click)="close()">conditions générales de vente</a>.</span>
+      </label>
+
+      <button type="button" class="cta" [disabled]="!accepted() || checkout.loading()" (click)="pay()">
+        {{ checkout.loading() ? 'Redirection vers le paiement…' : 'Payer ' + (grand() | eur) }}
+      </button>
+      @if (checkout.error(); as e) {
+        <p class="err" role="alert">{{ e }}</p>
+      }
+      <app-pay-badges />
+    </div>
+  }
+</aside>

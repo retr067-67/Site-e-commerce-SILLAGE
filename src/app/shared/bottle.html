@@ -1,0 +1,15 @@
+@if (perfume().image; as src) {
+  <img class="photo" [src]="src" [alt]="perfume().name" />
+} @else {
+  <div class="cap"></div>
+  <div class="collar"></div>
+  <div class="body">
+    <div class="liquid"></div>
+    <div class="shine"></div>
+    <div class="shine2"></div>
+    <div class="label">
+      <span class="l-name">{{ perfume().bottle.labelText }}</span>
+      <span class="l-sub">{{ perfume().bottle.labelSub }}</span>
+    </div>
+  </div>
+}

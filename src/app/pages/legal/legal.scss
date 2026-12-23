@@ -1,0 +1,8 @@
+.page { max-width: 46rem; margin: 0 auto; padding: 9.5rem 1.25rem 6rem; }
+h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(2.6rem, 6vw, 4.4rem); line-height: 1; }
+.lead { margin-top: 1.2rem; color: var(--ink-soft); line-height: 1.6; }
+section { margin-top: 2.4rem; }
+h2 { font-family: var(--font-display); font-weight: 400; font-size: 1.7rem; }
+p { margin-top: 0.7rem; line-height: 1.7; }
+mark { background: #f6e3a6; color: #3d3000; padding: 0 0.25em; border-radius: 0.25em; }
+.note { margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid rgba(15, 21, 17, 0.18); font-size: 0.85rem; color: var(--ink-soft); }

@@ -1,0 +1,76 @@
+:host {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.p {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--s);
+  height: calc(var(--s) * 0.62);
+  transform: translate3d(
+    calc(var(--mx, 0) * var(--d) * -52px),
+    calc(var(--my, 0) * var(--d) * -36px + var(--sy, 0) * var(--d) * 110px),
+    0
+  );
+  will-change: transform;
+}
+
+.in {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  opacity: var(--o);
+  filter: blur(var(--b));
+  animation: drift var(--dur) ease-in-out var(--del) infinite alternate;
+}
+
+.leaf .in {
+  background: linear-gradient(135deg, var(--c), color-mix(in srgb, var(--c) 35%, #000));
+  border-radius: 0 100% 0 100%;
+}
+.leaf .in::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    to bottom right,
+    transparent calc(50% - 0.6px),
+    rgba(255, 255, 255, 0.35) 50%,
+    transparent calc(50% + 0.6px)
+  );
+}
+
+.petal .in {
+  background: linear-gradient(150deg, color-mix(in srgb, var(--c) 70%, #fff), var(--c) 55%, color-mix(in srgb, var(--c) 40%, #000));
+  border-radius: 50% 0 50% 50%;
+}
+
+.orb, .spark {
+  height: var(--s);
+}
+.spark .in {
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 calc(var(--s) * 3) var(--c);
+  animation: twinkle var(--dur) ease-in-out var(--del) infinite alternate;
+}
+@keyframes twinkle {
+  from { opacity: 0.1; transform: scale(0.6); }
+  to { opacity: var(--o); transform: scale(1.1); }
+}
+.orb .in {
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 36%, rgba(255, 255, 255, 0.85) 0, var(--c) 30%, transparent 70%);
+}
+
+@keyframes drift {
+  from { transform: translate3d(0, 0, 0) rotate(var(--r)); }
+  to { transform: translate3d(16px, -28px, 0) rotate(calc(var(--r) + 20deg)); }
+}
+
+:host-context(.world:not(.on)) .in { animation-play-state: paused; }

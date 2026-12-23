@@ -1,0 +1,40 @@
+<div class="window-wrap">
+  <a class="window" [routerLink]="['/parfum', perfume().slug]" [attr.aria-label]="'Voir ' + perfume().name">
+    <span class="halo"></span>
+    <span class="word" aria-hidden="true">{{ perfume().theme.word }}</span>
+    <app-bottle class="mini" [perfume]="perfume()" />
+  </a>
+
+  @if (perfume().badge; as b) {
+    <span class="badge">{{ b }}</span>
+  }
+
+  <button
+    type="button"
+    class="heart"
+    [class.on]="favorites.has(perfume().slug)"
+    (click)="favorites.toggle(perfume().slug)"
+    [attr.aria-pressed]="favorites.has(perfume().slug)"
+    [attr.aria-label]="favorites.has(perfume().slug) ? 'Retirer des favoris' : 'Ajouter aux favoris'"
+  >
+    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z" />
+    </svg>
+  </button>
+
+  <button type="button" class="quick" (click)="add()">
+    {{ added() ? 'Ajouté au panier' : 'Ajout rapide, ' + perfume().sizes[0].ml + ' ml' }}
+  </button>
+</div>
+
+<div class="meta">
+  <div>
+    <h3><a [routerLink]="['/parfum', perfume().slug]">{{ perfume().name }}</a></h3>
+    <p class="family">{{ perfume().family }}</p>
+  </div>
+  <span class="price">dès {{ perfume().sizes[0].price | eur }}</span>
+</div>
+@if (showReviews) {
+<app-stars class="rating" [value]="perfume().rating" [label]="(perfume().rating | nb) + ' (' + (perfume().reviewCount | nb) + ' avis)'" />
+}
+<p class="notes">{{ notes() }}</p>

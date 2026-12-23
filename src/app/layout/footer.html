@@ -1,0 +1,41 @@
+<footer data-header="dark">
+  <div class="news">
+    <h2>Entrez dans le sillage.</h2>
+    <p>Recevez -10 % sur votre première commande, puis nos nouveautés en avant-première.</p>
+
+    @if (done()) {
+      <p class="thanks" role="status">Merci, votre code -10 % arrive par email.</p>
+    } @else {
+      <form (submit)="submit($event)" novalidate>
+        <label class="sr" for="email">Adresse email</label>
+        <input id="email" type="email" name="email" required placeholder="Votre adresse email" autocomplete="email" />
+        <button type="submit">Je m'inscris</button>
+      </form>
+      <p class="consent">En vous inscrivant, vous acceptez de recevoir nos emails. Désinscription possible à tout moment. <a routerLink="/confidentialite">En savoir plus</a>.</p>
+    }
+  </div>
+
+  <div class="cols">
+    <div class="brand">
+      <a class="logo" routerLink="/">Sillage</a>
+      <p>Projet de portfolio : les produits, les prix et les avis sont fictifs.</p>
+    </div>
+    <nav aria-label="Boutique">
+      <h3>Boutique</h3>
+      <a routerLink="/" fragment="collection">Parfums</a>
+      @if (showReviews) { <a routerLink="/" fragment="avis">Avis</a> }
+      <a routerLink="/favoris">Favoris</a>
+    </nav>
+    <nav aria-label="Informations">
+      <h3>Informations</h3>
+      <a routerLink="/livraison-retours">Livraison et retours</a>
+      <a routerLink="/cgv">Conditions de vente</a>
+      <a routerLink="/mentions-legales">Mentions légales</a>
+      <a routerLink="/confidentialite">Confidentialité</a>
+    </nav>
+    <div class="pay">
+      <h3>Paiement</h3>
+      <app-pay-badges />
+    </div>
+  </div>
+</footer>

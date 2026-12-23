@@ -1,0 +1,103 @@
+:host { display: block; }
+
+/* ——— Bandeau de notes ——— */
+.marquee {
+  overflow: hidden;
+  background: var(--night);
+  color: rgba(255, 255, 255, 0.78);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-block: 1.15rem;
+}
+.track { display: flex; width: max-content; animation: slide 48s linear infinite; }
+.track ul { display: flex; flex-shrink: 0; }
+.track li {
+  display: flex;
+  align-items: center;
+  padding-inline: 1.6rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.45rem;
+  white-space: nowrap;
+
+  &::after {
+    content: '';
+    width: 0.55rem;
+    height: 0.34rem;
+    margin-left: 3.2rem;
+    border-radius: 0 100% 0 100%;
+    background: currentColor;
+    opacity: 0.5;
+  }
+}
+@keyframes slide { to { transform: translateX(-50%); } }
+
+/* ——— Collection ——— */
+.collection {
+  padding: clamp(4.5rem, 10vw, 9rem) clamp(1.25rem, 6vw, 6rem);
+}
+
+.intro {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 26rem);
+  align-items: end;
+  gap: 2rem;
+  margin-bottom: clamp(2.5rem, 6vw, 5rem);
+
+  h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(3rem, 7vw, 6rem); line-height: 0.95; text-wrap: balance; }
+  p { color: var(--ink-soft); line-height: 1.6; }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(2.5rem, 4vw, 4rem) clamp(1.2rem, 2.5vw, 2.4rem);
+}
+app-perfume-card.feature { grid-row: span 2; }
+
+/* ——— Avis ——— */
+.reviews {
+  display: grid;
+  grid-template-columns: minmax(0, 20rem) 1fr;
+  gap: clamp(2rem, 6vw, 6rem);
+  padding: 0 clamp(1.25rem, 6vw, 6rem) clamp(4.5rem, 9vw, 8rem);
+}
+.score {
+  .big { font-family: var(--font-display); font-size: clamp(4.5rem, 8vw, 7rem); line-height: 0.9; small { font-size: 0.4em; color: var(--ink-soft); } }
+  app-stars { margin-top: 0.8rem; font-size: 1rem; }
+  .sub { margin-top: 0.8rem; color: var(--ink-soft); font-size: 0.92rem; line-height: 1.5; }
+}
+.quotes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1.4rem, 3vw, 3rem);
+
+  li { padding-top: 1.2rem; border-top: 1px solid rgba(15, 21, 17, 0.25); }
+  blockquote { margin: 0.9rem 0 1rem; font-family: var(--font-display); font-size: 1.55rem; line-height: 1.2; text-wrap: balance; }
+  .who { font-size: 0.85rem; color: var(--ink-soft); }
+}
+
+/* ——— Univers ——— */
+.univers {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: clamp(2rem, 6vw, 6rem);
+  padding: clamp(4.5rem, 10vw, 9rem) clamp(1.25rem, 6vw, 6rem);
+  background: var(--night);
+  color: #fff;
+}
+.statement h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(2.4rem, 5vw, 4.6rem); line-height: 1.05; max-width: 15em; }
+.promises { display: grid; gap: 1.8rem; align-content: end; }
+.promises li { padding-top: 1.2rem; border-top: 1px solid rgba(255, 255, 255, 0.18); }
+.promises h3 { font-family: var(--font-display); font-weight: 400; font-size: 1.6rem; }
+.promises p { margin-top: 0.4rem; color: rgba(255, 255, 255, 0.65); line-height: 1.55; font-size: 0.95rem; }
+
+@media (max-width: 980px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  app-perfume-card.feature { grid-row: auto; grid-column: span 2; }
+  .intro, .univers, .reviews { grid-template-columns: 1fr; }
+  .quotes { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .grid { grid-template-columns: 1fr; }
+  app-perfume-card.feature { grid-column: auto; }
+}

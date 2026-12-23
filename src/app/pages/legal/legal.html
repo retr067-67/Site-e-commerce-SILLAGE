@@ -1,0 +1,17 @@
+<article class="page" data-header="light">
+  @if (doc(); as d) {
+    <h1>{{ d.title }}</h1>
+    @if (d.intro; as intro) {
+      <p class="lead">@for (s of intro; track $index) { @if (s.placeholder) { <mark>{{ s.text }}</mark> } @else { {{ s.text }} } }</p>
+    }
+    @for (sec of d.sections; track sec.h) {
+      <section>
+        <h2>{{ sec.h }}</h2>
+        @for (para of sec.p; track $index) {
+          <p>@for (s of para; track $index) { @if (s.placeholder) { <mark>{{ s.text }}</mark> } @else { {{ s.text }} } }</p>
+        }
+      </section>
+    }
+    <p class="note">Modèle fourni à titre indicatif : à compléter avec tes informations et à faire relire avant la mise en ligne.</p>
+  }
+</article>

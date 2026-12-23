@@ -1,0 +1,5 @@
+@for (p of particles(); track $index) {
+  <div class="p" [class]="p.kind" [style]="p.style" aria-hidden="true">
+    <div class="in"></div>
+  </div>
+}

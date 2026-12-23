@@ -1,0 +1,125 @@
+:host {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 200 / 410;
+  container-type: inline-size;
+  filter: drop-shadow(0 2.5cqw 4cqw rgba(0, 0, 0, 0.45));
+}
+
+.photo { width: 100%; height: 100%; object-fit: contain; }
+
+.cap, .collar, .body { position: absolute; }
+
+.cap {
+  background: linear-gradient(90deg, var(--c1), var(--c0) 30%, rgba(255,255,255,.55) 42%, var(--c0) 52%, var(--c1) 78%, var(--c0));
+}
+
+.collar {
+  background: linear-gradient(90deg, #5d676b, #f4f8f9 26%, #8a9498 52%, #e6edef 76%, #5d676b);
+}
+
+.body {
+  background:
+    linear-gradient(90deg, rgba(255,255,255,0) 0, rgba(255,255,255,.3) 7%, rgba(255,255,255,0) 17%, rgba(255,255,255,0) 82%, rgba(0,0,0,.32) 100%),
+    linear-gradient(180deg, rgba(255,255,255,.32), rgba(255,255,255,0) 20%, rgba(0,0,0,.32)),
+    linear-gradient(90deg, var(--g0), var(--g1));
+  overflow: hidden;
+}
+
+/* épaisseur de verre au fond du flacon */
+.body::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 6%;
+  background: linear-gradient(180deg, transparent, rgba(255,255,255,.34) 70%, rgba(255,255,255,.14));
+}
+
+.liquid {
+  position: absolute;
+  inset: 4% 7% 6%;
+  background:
+    radial-gradient(70% 30% at 50% 100%, rgba(255,255,255,.28), transparent 70%),
+    linear-gradient(180deg, rgba(255,255,255,.2), rgba(255,255,255,0) 40%, rgba(0,0,0,.14));
+  border-radius: 3cqw;
+}
+
+.shine {
+  position: absolute;
+  top: 6%;
+  bottom: 10%;
+  left: 12%;
+  width: 4%;
+  border-radius: 99px;
+  background: linear-gradient(180deg, rgba(255,255,255,.8), rgba(255,255,255,.08));
+  filter: blur(.6cqw);
+}
+.shine2 {
+  position: absolute;
+  top: 14%;
+  bottom: 22%;
+  right: 10%;
+  width: 1.6%;
+  border-radius: 99px;
+  background: linear-gradient(180deg, rgba(255,255,255,.4), rgba(255,255,255,0));
+}
+
+.label {
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  top: 38%;
+  height: 34%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.6cqw;
+  background: var(--lbg);
+  color: var(--link);
+  text-align: center;
+  font-family: var(--font-body);
+  font-weight: 500;
+  box-shadow: inset 0 0 0 .4cqw color-mix(in srgb, var(--link) 18%, transparent);
+}
+
+.l-name { font-size: 4.8cqw; letter-spacing: .14em; padding-left: .14em; white-space: nowrap; }
+.l-sub { font-size: 2.5cqw; letter-spacing: .16em; padding-left: .16em; opacity: .75; white-space: nowrap; }
+
+/* ——— Rectangle : flacon carré ——— */
+:host(.rect) {
+  .cap { left: 39%; width: 22%; top: 4%; height: 17%; border-radius: 1.2cqw; }
+  .collar { left: 44%; width: 12%; top: 21%; height: 6%; }
+  .body { left: 17%; right: 17%; top: 26%; bottom: 4%; border-radius: 4cqw 4cqw 5cqw 5cqw / 2cqw 2cqw 3cqw 3cqw; }
+}
+
+/* ——— Facetté : coins coupés ——— */
+:host(.facet) {
+  .cap { left: 38%; width: 24%; top: 3%; height: 20%; border-radius: 1cqw; }
+  .collar { left: 43%; width: 14%; top: 23%; height: 5.5%; }
+  .body {
+    left: 17%; right: 17%; top: 27.5%; bottom: 3.5%;
+    clip-path: polygon(12% 0, 88% 0, 100% 9%, 100% 90%, 88% 100%, 12% 100%, 0 90%, 0 9%);
+  }
+  .label { top: 36%; left: 16%; right: 16%; }
+  .l-name { font-size: 4cqw; letter-spacing: .1em; padding-left: .1em; }
+  .l-sub { font-size: 2.3cqw; }
+}
+
+/* ——— Flasque Mayara : grand bouchon plat, épaule argentée, dessus ondulé ——— */
+:host(.tapered) {
+  .cap { left: 27%; width: 46%; top: 5%; height: 9.5%; border-radius: 50% / 65%; }
+  .collar {
+    left: 31%; width: 38%; top: 13%; height: 17.5%;
+    clip-path: polygon(14% 0, 86% 0, 94% 40%, 100% 100%, 0 100%, 6% 40%);
+  }
+  .body {
+    left: 18%; width: 64%; top: 30%; bottom: 3.5%;
+    clip-path: polygon(0 8%, 50% 3.5%, 100% 0, 100% 91%, 96% 98%, 88% 100%, 12% 100%, 4% 98%, 0 91%);
+  }
+  .label { top: 46%; left: 14%; right: 14%; height: 28%; }
+  .l-name { font-size: 6.4cqw; }
+}
