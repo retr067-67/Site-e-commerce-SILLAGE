@@ -17,3 +17,6 @@
 * **Back-end :** Node.js & Express
 * **Paiement :** Stripe (mode test)
 * **Design & typographies :** Polices hébergées en local pour de meilleures performances
+
+## Pour le visiter directement en ligne
+* **Lien :** https://site-e-commerce-sillage.vercel.app
